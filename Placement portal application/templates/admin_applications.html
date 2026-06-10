@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>All Applications</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="text-center">All Applications</h2>
+
+    <table class="table table-bordered mt-4">
+
+        <tr>
+            <th>Student</th>
+            <th>Drive</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student.first_name }} {{ app.student.last_name }}</td>
+            <td>{{ app.drive.job_title }}</td>
+            <td>{{ app.drive.company.company_name }}</td>
+            <td>{{ app.application_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ app.status }}</td>
+
+            <td>
+                <a href="/admin/application/{{ app.id }}" class="btn btn-primary btn-sm">
+                    View
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="text-center mt-3">
+        <a href="/admin/dashboard" class="btn btn-secondary">Back</a>
+    </div>
+
+</div>
+
+</body>
+</html>

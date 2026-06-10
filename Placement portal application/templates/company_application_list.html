@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Applications</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container mt-5">
+
+        <h1 class="text-center">Applications</h1>
+
+        <table class="table table-bordered mt-4">
+
+            <tr>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.student.first_name }} {{ app.student.last_name }}</td>
+
+                <td>{{ app.application_date.strftime('%Y-%m-%d') }}</td>
+
+                <td>{{ app.status }}</td>
+
+                <td>
+                    <a href="/application/{{ app.id }}" class="btn btn-primary btn-sm">
+                        View
+                    </a>
+                    {% if app.status == "applied" %}
+                    <a href="/company/application/update/{{ app.id }}/selected"
+                        class="btn btn-success btn-sm">Accept</a>
+
+                    <a href="/company/application/update/{{ app.id }}/rejected" class="btn btn-danger btn-sm">Reject</a>
+                    {% else %}
+                    <span class="text-muted">Finalized</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <div class="text-center mt-3">
+            {% if session['role'] == 'admin' %}
+            <a href="/admin/dashboard" class="btn btn-secondary">Back</a>
+            {% else %}
+            <a href="/company/dashboard" class="btn btn-secondary">Back</a>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

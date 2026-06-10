@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Create Drive</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        #form_body {
+            width: 445px;
+            height: 730px;
+            margin-top: 35px;
+        }
+
+        .center-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+<div style="display:flex; justify-content:center; margin-top:50px;">
+    
+    <div id="canvas">
+        <div id="form_body">
+
+            <h1 class="text-center mb-3">
+                {% if drive %}Edit Drive{% else %}Create a Drive{% endif %}
+            </h1>
+
+            <form method="POST"
+                  action="{% if drive %}/company/drive/edit/{{ drive.id }}{% else %}/company/create_drive{% endif %}">
+
+                <div class="mb-2">
+                    <label class="form-label">Drive Name</label>
+                    <input type="text" name="drive_name" class="form-control"
+                           value="{{ drive.job_title if drive else '' }}">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" name="job_title" class="form-control"
+                           value="{{ drive.job_title if drive else '' }}">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Job Description</label>
+                    <input type="text" name="job_description" class="form-control"
+                           value="{{ drive.job_description if drive else '' }}">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Eligibility Criteria</label>
+                    <input type="text" name="eligibility" class="form-control"
+                           value="{{ drive.eligibility if drive else '' }}">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Application Deadline</label>
+                    <input type="datetime-local" name="deadline" class="form-control"
+                           value="{{ drive.deadline.strftime('%Y-%m-%dT%H:%M') if drive and drive.deadline else '' }}">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Salary</label>
+                    <input type="text" name="salary" class="form-control"
+                           value="{{ drive.salary if drive else '' }}">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="location" class="form-control"
+                           value="{{ drive.location if drive else '' }}">
+                </div>
+
+                <div class="text-center">
+                    <input type="submit" class="btn btn-primary"
+                           value="{% if drive %}Update Drive{% else %}Create Drive{% endif %}">
+                    <a href="/company/dashboard" class="btn btn-secondary ms-2">Back</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drive Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h3>{{ drive.job_title }}</h3>
+
+    <p><b>Company:</b> {{ drive.company.company_name }}</p>
+    <p><b>Description:</b> {{ drive.job_description }}</p>
+    <p><b>Eligibility:</b> {{ drive.eligibility }}</p>
+    <p><b>Location:</b> {{ drive.location }}</p>
+    <p><b>Salary:</b> {{ drive.salary }}</p>
+    <p><b>Deadline:</b> {{ drive.deadline.strftime('%Y-%m-%d') }}</p>
+
+    <a href="/student/apply/{{ drive.id }}" class="btn btn-primary">Apply</a>
+    <a href="/student/dashboard" class="btn btn-secondary">Back</a>
+
+</div>
+
+</body>
+</html>

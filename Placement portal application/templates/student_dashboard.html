@@ -1,0 +1,118 @@
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert alert-info">
+    {% for msg in messages %}
+    <p>{{ msg }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        #main_box {
+            width: 70%;
+            margin: auto;
+            margin-top: 40px;
+            border: 1px solid black;
+            padding: 20px;
+        }
+
+        .section-box {
+            border: 1px solid black;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-light bg-light px-4">
+        <span class="navbar-brand">Placement Portal - Student</span>
+
+        <div>
+            <a href="/student/history" class="btn btn-outline-dark me-2">Applications</a>
+            <a href="/student/profile" class="btn btn-outline-dark me-2">Profile</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
+        </div>
+    </nav>
+
+    <div id="main_box">
+
+        <h4>Welcome {{ student.first_name }}</h4>
+
+        <!-- AVAILABLE DRIVES -->
+        <h5 class="mt-4">Available Drives</h5>
+        <div class="section-box">
+
+            <table class="table">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Deadline</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for drive in drives %}
+                <tr>
+                    <td>{{ drive.job_title }}</td>
+                    <td>{{ drive.company.company_name }}</td>
+                    <td>{{ drive.deadline.strftime('%Y-%m-%d') }}</td>
+
+                    <td>
+                        <a href="/student/drive/{{ drive.id }}" class="btn btn-info btn-sm">View</a>
+
+                        {% if drive.id in applied_drive_ids %}
+                        <span class="text-success ms-2">Applied</span>
+                        {% else %}
+                        <a href="/student/apply/{{ drive.id }}" class="btn btn-primary btn-sm">Apply</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        </div>
+
+        <!-- YOUR APPLICATIONS -->
+       <h5 class="mt-4">Student Applications</h5>
+<div class="section-box">
+
+    <table class="table">
+        <tr>
+            <th>Sr No.</th>
+            <th>Name</th>
+            <th>Drive</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ app.student.first_name }} {{ app.student.last_name }}</td>
+            <td>{{ app.drive.job_title }}</td>
+            <td>{{ app.drive.company.company_name }}</td>
+            <td>{{ app.application_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ app.status }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+    </div>
+
+</body>
+
+</html>
